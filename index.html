@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123f35"><meta name="description" content="مساعدك الشخصي لمتابعة القرآن والتعلم والحياة">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>رحلتي نحو الإنجاز</title>
+<style>
+:root{--g:#174d40;--g2:#286e58;--mint:#e8f2ec;--gold:#d7ad5b;--ink:#21332d;--muted:#718078;--bg:#f3f6f2;--line:#e4ebe5;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;padding-bottom:35px}
+header{background:linear-gradient(145deg,#103d34,#246d56);color:white;padding:22px 17px 18px;border-radius:0 0 26px 26px}
+.brand{display:flex;gap:11px;align-items:center}.logo{width:46px;height:46px;border-radius:15px;background:#ffffff20;display:grid;place-items:center;font-size:25px}h1{font-size:21px;margin:0}.tag{font-size:12px;opacity:.85;margin-top:4px}
+nav{display:flex;gap:7px;overflow:auto;padding:13px 0 2px}nav button{white-space:nowrap;border:0;border-radius:25px;padding:9px 13px;background:#ffffff20;color:#fff;font:inherit;font-size:12px}nav button.active{background:#fff;color:var(--g)}
+main{max-width:760px;margin:auto;padding:13px}.page{display:none}.page.active{display:block}.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px;margin:11px 0;box-shadow:0 4px 16px #153c2c08}
+h2{font-size:16px;margin:0 0 12px}.muted{font-size:12px;color:var(--muted);line-height:1.7}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.btn{border:0;border-radius:11px;padding:10px 13px;font:inherit;font-size:12px;cursor:pointer}.primary{background:var(--g);color:white}.soft{background:var(--mint);color:var(--g)}.danger{background:#f9ece8;color:#984537}
+input,select,textarea{font:inherit}input[type=text],input[type=number],input[type=date],input[type=time],select,textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px;background:#fff;color:var(--ink);margin:5px 0 10px;font-size:13px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f6faf6;border-radius:13px;padding:12px 5px;text-align:center}.stat b{display:block;font-size:21px;color:var(--g)}.stat small{font-size:11px;color:var(--muted)}
+.bar{height:9px;background:#edf1ed;border-radius:20px;overflow:hidden;margin:9px 0}.fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--g2));width:0}
+.weeknav{display:flex;justify-content:space-between;align-items:center;gap:7px}.weeknav button{border:0;background:var(--mint);color:var(--g);padding:8px 11px;border-radius:10px;font:inherit;font-size:12px}
+.day{border:1px solid var(--line);border-radius:13px;margin:8px 0;overflow:hidden}.dayhead{background:#fbfdfb;padding:10px 12px;display:flex;justify-content:space-between;font-size:13px}.dayhead.today{border-right:4px solid var(--gold)}.tasks{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px}.task{display:flex;gap:7px;align-items:center;background:#f7faf7;padding:8px;border-radius:9px;font-size:12px}.task input{accent-color:var(--g);width:17px;height:17px}
+.monthhead{display:flex;justify-content:space-between;align-items:center;gap:8px}.monthgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}.dow,.datecell{text-align:center;font-size:11px;padding:8px 1px}.dow{color:var(--muted);font-weight:700}.datecell{background:#f7faf7;border-radius:9px;min-height:36px}.datecell.today{outline:2px solid var(--gold)}.datecell.has{background:#dceee3;color:var(--g);font-weight:800}.datecell.empty{background:transparent}
+.log{border-bottom:1px solid var(--line);padding:9px 0;font-size:12px}.log:last-child{border:0}.pill{display:inline-block;background:var(--mint);color:var(--g);border-radius:20px;padding:4px 8px;font-size:11px}
+label.formlabel{font-size:12px;color:var(--muted);display:block}.empty{padding:14px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:430px){.tasks{grid-template-columns:1fr}.grid3{gap:5px}.stat{padding:10px 2px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">🌿</div><div><h1>رحلتي نحو الإنجاز</h1><div class="tag">خطوة كل يوم… وبركة في الطريق</div></div></div>
+<nav id="tabs"><button class="active" data-page="weekly">الأسبوع</button><button data-page="quran">القرآن</button><button data-page="calendar">التقويم</button><button data-page="stats">الإحصائيات</button><button data-page="reminders">التذكيرات</button></nav></header>
+<main>
+<section class="page active" id="weekly">
+ <div class="card"><div class="between"><b>إنجاز الأسبوع</b><span id="weekPct" class="pill">0%</span></div><div class="bar"><div id="weekBar" class="fill"></div></div><div class="grid3"><div class="stat"><b id="weekDone">0</b><small>منجزة</small></div><div class="stat"><b id="weekLeft">0</b><small>متبقية</small></div><div class="stat"><b id="weekDays">0</b><small>أيام بها إنجاز</small></div></div></div>
+ <div class="card"><div class="weeknav"><button id="prev">‹ السابق</button><b id="weekTitle"></b><button id="next">التالي ›</button></div><div id="weekDaysList"></div></div>
+ <div class="card"><h2>🎯 أهدافك الأساسية</h2><div class="muted">حفظ وجهين أسبوعيًا • تسميع الأحد والخميس • تعلم برمجة يوميًا • تطبيق عملي على منتجات NovaTech Solutions • وقت للأسرة ولنفسك.</div></div>
+</section>
+<section class="page" id="quran">
+ <div class="card"><h2>📖 سجل الحفظ والمراجعة</h2><div class="muted">سجّلي إنجازك القرآني كل يوم حتى تتابعي تقدمك مع الوقت.</div>
+ <label class="formlabel">التاريخ</label><input type="date" id="qDate">
+ <label class="formlabel">نوع الإنجاز</label><select id="qType"><option>حفظ جديد</option><option>مراجعة قريبة</option><option>مراجعة بعيدة</option><option>تسميع المقرأة</option><option>تثبيت متشابهات</option></select>
+ <label class="formlabel">السورة / الجزء أو رقم الصفحة</label><input type="text" id="qRef" placeholder="مثال: آل عمران، صفحة 62">
+ <label class="formlabel">الكمية أو الملاحظات</label><input type="text" id="qNote" placeholder="مثال: وجه كامل، أو مواضع تحتاج تثبيت">
+ <button class="btn primary" id="addQ">إضافة إلى سجل القرآن</button></div>
+ <div class="card"><div class="between"><h2>إنجازاتي القرآنية</h2><span class="pill" id="qCount">0 سجل</span></div><div id="qLogs"></div></div>
+</section>
+<section class="page" id="calendar">
+ <div class="card"><div class="monthhead"><button class="btn soft" id="monthPrev">‹</button><h2 id="monthTitle"></h2><button class="btn soft" id="monthNext">›</button></div><div class="monthgrid" id="monthGrid"></div><p class="muted">الأيام المظللة هي الأيام التي سجلتِ فيها إنجازًا واحدًا على الأقل.</p></div>
+</section>
+<section class="page" id="stats">
+ <div class="card"><h2>📊 ملخص التقدم</h2><div class="grid3"><div class="stat"><b id="allTasks">0</b><small>مهام مكتملة</small></div><div class="stat"><b id="quranLogs">0</b><small>سجلات القرآن</small></div><div class="stat"><b id="activeDays">0</b><small>أيام نشطة</small></div></div></div>
+ <div class="card"><h2>آخر إنجازات القرآن</h2><div id="recentQ"></div></div>
+ <div class="card"><h2>💾 النسخ الاحتياطي</h2><p class="muted">احفظي نسخة من بياناتك قبل تغيير الهاتف أو المتصفح.</p><div class="row"><button class="btn soft" id="backup">تنزيل نسخة احتياطية</button><button class="btn soft" id="restore">استعادة نسخة</button><input type="file" id="backupFile" accept="application/json" hidden></div></div>
+</section>
+<section class="page" id="reminders">
+ <div class="card"><h2>🔔 تذكيراتك اليومية</h2><p class="muted">يمكن ضبط أوقات التذكير. يحتاج المتصفح إلى السماح بالإشعارات. في هذه النسخة تظهر التذكيرات أثناء فتح التطبيق؛ أما التنبيه الموثوق حتى لو كان التطبيق مغلقًا فيحتاج ربط خدمة إشعارات واستضافة مناسبة.</p>
+ <label class="formlabel">تذكير القرآن</label><input type="time" id="remQ" value="17:30">
+ <label class="formlabel">تذكير البرمجة</label><input type="time" id="remCode" value="19:00">
+ <label class="formlabel">تذكير وقت الأسرة</label><input type="time" id="remFamily" value="20:30">
+ <div class="row"><button class="btn primary" id="saveRem">حفظ المواعيد</button><button class="btn soft" id="allowNotif">تفعيل إشعارات المتصفح</button></div><div id="notifStatus" class="muted" style="margin-top:9px"></div></div>
+ <div class="card"><h2>🕰️ روتينك المقترح</h2><div class="log">6:00 ص — تجهيز الأولاد للمدرسة</div><div class="log">7:00–8:30 ص — استكمال النوم</div><div class="log">9:00 ص–2:00/3:00 م — العمل</div><div class="log">بعد العودة–5:30 م — غداء وراحة</div><div class="log">5:30–6:15 م — القرآن</div><div class="log">7:00–8:30 م — تعلم البرمجة</div><div class="log">8:30–9:30 م — الأسرة والعشاء</div><div class="log">11:00 م–12:00 — تصفح ووقت شخصي ثم النوم</div></div>
+</section>
+</main>
+<script>
+const DAYS=["السبت","الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
+const TASKS=[
+["ورد القرآن","حفظ أو تثبيت","مراجعة قريبة","مراجعة بعيدة","تعلم البرمجة","تطبيق عملي","وقت مع الأولاد","وقت لنفسي"],
+["ورد القرآن","تجهيز وتسميع المقرأة","مراجعة المحفوظ","تعلم البرمجة","تطبيق عملي","وقت مع الأولاد","وقت لنفسي"],
+["ورد القرآن","حفظ أو تثبيت","مراجعة قريبة","مراجعة بعيدة","تعلم البرمجة","تطبيق عملي","وقت مع الأولاد","وقت لنفسي"],
+["ورد القرآن","حفظ أو تثبيت","مراجعة قريبة","مراجعة بعيدة","تعلم البرمجة","تطبيق عملي","وقت مع الأولاد","وقت لنفسي"],
+["ورد القرآن","حفظ أو تثبيت","مراجعة قريبة","مراجعة بعيدة","تعلم البرمجة","تطبيق عملي","وقت مع الأولاد","وقت لنفسي"],
+["ورد القرآن","تجهيز وتسميع المقرأة","مراجعة المحفوظ","تعلم البرمجة","تطبيق عملي","وقت مع الأولاد","وقت لنفسي"],
+["مراجعة شاملة","تثبيت الحفظ","تطبيق برمجي","تطوير مشروع NovaTech","وقت عائلي","وقت لنفسي"]];
+const P="rahilti-phase2-";let weekOffset=0,monthOffset=0;
+function dateISO(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function weekStart(d){let x=new Date(d);x.setHours(12,0,0,0);x.setDate(x.getDate()-((x.getDay()+1)%7));return x}
+function start(){let d=weekStart(new Date());d.setDate(d.getDate()+weekOffset*7);return d}
+function wk(d){return P+"week-"+dateISO(d)}
+function get(k,def){try{return JSON.parse(localStorage.getItem(k)||"null")??def}catch(e){return def}}
+function put(k,v){localStorage.setItem(k,JSON.stringify(v))}
+function fmt(d){return d.toLocaleDateString("ar-EG",{day:"numeric",month:"short"})}
+function renderWeek(){let s=start(),e=new Date(s);e.setDate(e.getDate()+6);$("weekTitle").textContent=fmt(s)+" – "+fmt(e);let data=get(wk(s),{}),host=$("weekDaysList");host.innerHTML="";let total=0,done=0,active=0;
+TASKS.forEach((arr,i)=>{let d=new Date(s);d.setDate(d.getDate()+i);let iso=dateISO(d),n=arr.filter((_,j)=>data[iso+"-"+j]).length;total+=arr.length;done+=n;if(n)active++;let box=document.createElement("div");box.className="day";let head=document.createElement("div");head.className="dayhead"+(iso===dateISO(new Date())?" today":"");head.innerHTML=`<b>${DAYS[i]} ${iso===dateISO(new Date())?"• اليوم":""}</b><span>${n}/${arr.length}</span>`;let tasks=document.createElement("div");tasks.className="tasks";arr.forEach((t,j)=>{let lab=document.createElement("label");lab.className="task";let cb=document.createElement("input");cb.type="checkbox";cb.checked=!!data[iso+"-"+j];cb.onchange=()=>{let x=get(wk(s),{});x[iso+"-"+j]=cb.checked;put(wk(s),x);renderWeek();renderStats();renderCalendar()};let sp=document.createElement("span");sp.textContent=t;lab.append(cb,sp);tasks.append(lab)});box.append(head,tasks);host.append(box)});
+let p=total?Math.round(done/total*100):0;$("weekPct").textContent=p+"%";$("weekBar").style.width=p+"%";$("weekDone").textContent=done;$("weekLeft").textContent=total-done;$("weekDays").textContent=active}
+function $(id){return document.getElementById(id)}
+$("prev").onclick=()=>{weekOffset--;renderWeek()};$("next").onclick=()=>{weekOffset++;renderWeek()};
+function qlogs(){return get(P+"quran",[])}
+$("qDate").value=dateISO(new Date());
+$("addQ").onclick=()=>{let ref=$("qRef").value.trim(),note=$("qNote").value.trim();if(!ref&&!note){alert("اكتبي السورة أو الصفحة أو ملاحظة قصيرة.");return}let a=qlogs();a.unshift({date:$("qDate").value||dateISO(new Date()),type:$("qType").value,ref,note});put(P+"quran",a);$("qRef").value="";$("qNote").value="";renderQ();renderStats();renderCalendar()};
+function renderQ(){let a=qlogs();$("qCount").textContent=a.length+" سجل";let host=$("qLogs");host.innerHTML="";if(!a.length){host.innerHTML='<div class="empty">لم تضيفي سجلات بعد.</div>';return}a.slice(0,60).forEach((x,i)=>{let d=document.createElement("div");d.className="log";d.innerHTML=`<div class="between"><b>${x.type}</b><span class="pill">${x.date}</span></div><div>${escapeHTML(x.ref||"")}</div><div class="muted">${escapeHTML(x.note||"")}</div>`;host.append(d)})}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderCalendar(){let base=new Date();base.setDate(1);base.setMonth(base.getMonth()+monthOffset);$("monthTitle").textContent=base.toLocaleDateString("ar-EG",{month:"long",year:"numeric"});let g=$("monthGrid");g.innerHTML="";["س","ح","ن","ث","ر","خ","ج"].forEach(x=>{let e=document.createElement("div");e.className="dow";e.textContent=x;g.append(e)});let first=(base.getDay()+1)%7,days=new Date(base.getFullYear(),base.getMonth()+1,0).getDate();for(let i=0;i<first;i++){let e=document.createElement("div");e.className="datecell empty";g.append(e)}let activity=new Set();Object.keys(localStorage).filter(k=>k.startsWith(P+"week-")).forEach(k=>{let obj=get(k,{});Object.keys(obj).forEach(key=>{if(obj[key]===true)activity.add(key.slice(0,10))})});qlogs().forEach(x=>activity.add(x.date));for(let d=1;d<=days;d++){let dt=new Date(base.getFullYear(),base.getMonth(),d),iso=dateISO(dt),e=document.createElement("div");e.className="datecell"+(iso===dateISO(new Date())?" today":"")+(activity.has(iso)?" has":"");e.textContent=d;g.append(e)}}
+$("monthPrev").onclick=()=>{monthOffset--;renderCalendar()};$("monthNext").onclick=()=>{monthOffset++;renderCalendar()};
+function renderStats(){let keys=Object.keys(localStorage).filter(k=>k.startsWith(P+"week-"));let count=0,dates=new Set();keys.forEach(k=>{let o=get(k,{});Object.entries(o).forEach(([key,v])=>{if(v===true){count++;dates.add(key.slice(0,10))}})});let q=qlogs();q.forEach(x=>dates.add(x.date));$("allTasks").textContent=count;$("quranLogs").textContent=q.length;$("activeDays").textContent=dates.size;let host=$("recentQ");host.innerHTML="";if(!q.length){host.innerHTML='<div class="empty">سجلات القرآن ستظهر هنا بعد إضافتها.</div>';return}q.slice(0,5).forEach(x=>{let d=document.createElement("div");d.className="log";d.innerHTML=`<b>${escapeHTML(x.type)}</b> — ${x.date}<div class="muted">${escapeHTML(x.ref)} ${escapeHTML(x.note)}</div>`;host.append(d)})}
+$("backup").onclick=()=>{let data={};Object.keys(localStorage).filter(k=>k.startsWith(P)).forEach(k=>data[k]=localStorage.getItem(k));let a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:"application/json"}));a.href=url;a.download="rahilti-backup.json";a.click();URL.revokeObjectURL(url)};
+$("restore").onclick=()=>$("backupFile").click();$("backupFile").onchange=async e=>{try{let obj=JSON.parse(await e.target.files[0].text());Object.entries(obj).forEach(([k,v])=>{if(k.startsWith(P))localStorage.setItem(k,v)});alert("تمت استعادة البيانات.");renderAll()}catch(err){alert("ملف النسخة الاحتياطية غير صالح.")}};
+$("saveRem").onclick=()=>{put(P+"reminders",{q:$("remQ").value,code:$("remCode").value,family:$("remFamily").value});$("notifStatus").textContent="تم حفظ مواعيد التذكير على هذا الجهاز."};
+let rem=get(P+"reminders",{q:"17:30",code:"19:00",family:"20:30"});$("remQ").value=rem.q;$("remCode").value=rem.code;$("remFamily").value=rem.family;
+$("allowNotif").onclick=async()=>{if(!("Notification"in window)){$("notifStatus").textContent="هذا المتصفح لا يدعم إشعارات الويب.";return}let p=await Notification.requestPermission();$("notifStatus").textContent=p==="granted"?"تم السماح بالإشعارات. اتركي التطبيق مفتوحًا لتعمل التذكيرات في هذه النسخة.":"لم يتم منح إذن الإشعارات."};
+let notified=new Set();function checkReminders(){if(!("Notification"in window)||Notification.permission!=="granted")return;let r=get(P+"reminders",{q:"17:30",code:"19:00",family:"20:30"}),now=new Date(),hh=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0"),items=[["q","حان وقت القرآن الكريم 📖"],["code","حان وقت تعلم البرمجة 💻"],["family","حان وقت الأسرة ❤️"]];items.forEach(([k,msg])=>{let key=dateISO(now)+"-"+k+"-"+hh;if(r[k]===hh&&!notified.has(key)){new Notification("رحلتي نحو الإنجاز",{body:msg,icon:"icon.svg"});notified.add(key)}})}setInterval(checkReminders,20000);
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));b.classList.add("active");$(b.dataset.page).classList.add("active")});
+function renderAll(){renderWeek();renderQ();renderCalendar();renderStats()}renderAll();
+if("serviceWorker"in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>
